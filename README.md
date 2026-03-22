@@ -2,6 +2,8 @@
 
 A React application that allows users to search for news articles and save them to their profiles.
 
+<!-- Stage 1.2: Complete implementation with API integration -->
+
 ## Project Overview
 
 This is the final project for TripleTen's Software Engineering program. The application consists of:
