@@ -1,14 +1,36 @@
 import { useState } from 'react';
+import { useApp } from '../../contexts/AppContext';
+import newsApi from '../../utils/NewsApi';
 import './SearchForm.css';
 
 function SearchForm() {
   const [keyword, setKeyword] = useState('');
+  const { 
+    setArticles, 
+    setIsLoading, 
+    setSearchError, 
+    setHasSearched,
+    setCurrentKeyword 
+  } = useApp();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (keyword.trim()) {
-      // TODO: Implement search functionality
-      console.log('Searching for:', keyword);
+    if (!keyword.trim()) return;
+
+    setIsLoading(true);
+    setSearchError('');
+    setCurrentKeyword(keyword);
+    
+    try {
+      const data = await newsApi.searchNews(keyword);
+      setArticles(data.articles || []);
+      setHasSearched(true);
+    } catch (error) {
+      console.error('Search error:', error);
+      setSearchError('Something went wrong during the request. There may be a connection issue or the server may be down. Please try again later.');
+      setArticles([]);
+    } finally {
+      setIsLoading(false);
     }
   };
 

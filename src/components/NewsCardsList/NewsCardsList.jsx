@@ -1,30 +1,17 @@
 import { useState } from 'react';
+import { useApp } from '../../contexts/AppContext';
 import NewsCard from '../NewsCard/NewsCard';
 import './NewsCardsList.css';
 
 function NewsCardsList() {
-  const [articles, setArticles] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [showMore, setShowMore] = useState(false);
+  const { articles, isLoading, searchError, hasSearched, currentKeyword } = useApp();
   const [visibleCount, setVisibleCount] = useState(3);
-
-  // Mock data for development
-  const mockArticles = [
-    {
-      urlToImage: 'https://via.placeholder.com/400x200',
-      publishedAt: '2024-01-15T10:30:00Z',
-      title: 'Sample News Article Title',
-      description: 'This is a sample description for a news article. It provides a brief overview of the content.',
-      source: { name: 'Sample Source' },
-      url: 'https://example.com',
-    },
-  ];
 
   const handleShowMore = () => {
     setVisibleCount(prev => prev + 3);
   };
 
-  if (!articles.length && !isLoading) {
+  if (!hasSearched) {
     return null; // Don't show anything when no search has been made
   }
 
@@ -37,6 +24,22 @@ function NewsCardsList() {
             <div className="preloader"></div>
             <p>Searching for news...</p>
           </div>
+        ) : searchError ? (
+          <div className="news__error">
+            <div className="news__error-icon"></div>
+            <h3 className="news__error-title">Sorry, something went wrong during the request.</h3>
+            <p className="news__error-text">
+              There may be a connection issue or the server may be down. Please try again later.
+            </p>
+          </div>
+        ) : articles.length === 0 ? (
+          <div className="news__not-found">
+            <div className="news__not-found-icon"></div>
+            <h3 className="news__not-found-title">Nothing found</h3>
+            <p className="news__not-found-text">
+              Sorry, but nothing matched your search terms.
+            </p>
+          </div>
         ) : (
           <>
             <div className="news__cards">
@@ -44,6 +47,7 @@ function NewsCardsList() {
                 <NewsCard 
                   key={index} 
                   article={article}
+                  keyword={currentKeyword}
                 />
               ))}
             </div>

@@ -1,5 +1,5 @@
 // News API configuration
-const API_KEY = 'your_api_key_here'; // You'll need to get this from newsapi.org
+const API_KEY = process.env.REACT_APP_NEWS_API_KEY || 'your_api_key_here'; // You'll need to get this from newsapi.org
 const BASE_URL = 'https://newsapi.org/v2';
 
 class NewsApi {
