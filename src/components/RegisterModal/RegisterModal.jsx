@@ -19,7 +19,6 @@ function RegisterModal({ isOpen, onClose, onSwitchToLogin }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // TODO: Implement registration logic in Stage 1.2
     console.log('Registration attempt:', formData);
     onClose();
   };

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AppProvider } from '../../contexts/AppContext';
+import { AuthProvider } from '../../contexts/AuthContext';
 import Header from '../Header/Header';
 import Main from '../Main/Main';
 import SavedNews from '../SavedNews/SavedNews';
@@ -29,28 +30,30 @@ function App() {
   };
 
   return (
-    <AppProvider>
-      <div className="page">
-        <Router>
-          <Header onOpenLoginModal={openLoginModal} />
-          <Routes>
-            <Route path="/" element={<Main />} />
-            <Route path="/saved-news" element={<SavedNews />} />
-          </Routes>
-          <Footer />
-          <LoginModal 
-            isOpen={isLoginModalOpen}
-            onClose={closeLoginModal}
-            onSwitchToRegister={switchToRegister}
-          />
-          <RegisterModal
-            isOpen={isRegisterModalOpen}
-            onClose={closeRegisterModal}
-            onSwitchToLogin={switchToLogin}
-          />
-        </Router>
-      </div>
-    </AppProvider>
+    <AuthProvider>
+      <AppProvider>
+        <div className="page">
+          <Router>
+            <Header onOpenLoginModal={openLoginModal} />
+            <Routes>
+              <Route path="/" element={<Main />} />
+              <Route path="/saved-news" element={<SavedNews />} />
+            </Routes>
+            <Footer />
+            <LoginModal 
+              isOpen={isLoginModalOpen}
+              onClose={closeLoginModal}
+              onSwitchToRegister={switchToRegister}
+            />
+            <RegisterModal
+              isOpen={isRegisterModalOpen}
+              onClose={closeRegisterModal}
+              onSwitchToLogin={switchToLogin}
+            />
+          </Router>
+        </div>
+      </AppProvider>
+    </AuthProvider>
   );
 }
 

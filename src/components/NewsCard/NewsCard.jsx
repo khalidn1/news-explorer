@@ -1,8 +1,10 @@
 import { useApp } from '../../contexts/AppContext';
+import { useAuth } from '../../contexts/AuthContext';
 import './NewsCard.css';
 
 function NewsCard({ article, keyword, showRemoveButton = false, onRemove }) {
   const { saveArticle, isArticleSaved } = useApp();
+  const { isLoggedIn } = useAuth();
   const isSaved = isArticleSaved(article);
 
   const formatDate = (dateString) => {
@@ -15,7 +17,7 @@ function NewsCard({ article, keyword, showRemoveButton = false, onRemove }) {
   };
 
   const handleSaveClick = () => {
-    if (!isSaved) {
+    if (isLoggedIn && !isSaved) {
       saveArticle({ ...article, keyword });
     }
   };
@@ -68,19 +70,21 @@ function NewsCard({ article, keyword, showRemoveButton = false, onRemove }) {
           <span className="card__remove-icon" aria-hidden="true"></span>
         </button>
       ) : (
-        <button 
-          className={`card__save-btn ${isSaved ? 'card__save-btn_active' : ''}`}
-          onClick={handleSaveClick}
-          disabled={isSaved}
-          aria-label={isSaved ? "Already saved" : "Save article"}
-          type="button"
-        >
-          <span className="card__save-icon" aria-hidden="true"></span>
-        </button>
-      )}
-      {isSaved && !showRemoveButton && (
-        <div className="card__save-tooltip" role="tooltip">
-          Sign in to save articles
+        <div className="card__save-container">
+          <button 
+            className={`card__save-btn ${!isLoggedIn ? 'card__save-btn_inactive' : (isSaved ? 'card__save-btn_active' : '')}`}
+            onClick={handleSaveClick}
+            disabled={!isLoggedIn || isSaved}
+            aria-label={!isLoggedIn ? "Sign in to save articles" : (isSaved ? "Already saved" : "Save article")}
+            type="button"
+          >
+            <span className="card__save-icon" aria-hidden="true"></span>
+          </button>
+          {!isLoggedIn && (
+            <div className="card__save-tooltip" role="tooltip">
+              Sign in to save articles
+            </div>
+          )}
         </div>
       )}
     </article>

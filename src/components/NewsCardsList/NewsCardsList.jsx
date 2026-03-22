@@ -13,7 +13,7 @@ function NewsCardsList() {
   };
 
   if (!hasSearched) {
-    return null; // Don't show anything when no search has been made
+    return null; 
   }
 
   return (

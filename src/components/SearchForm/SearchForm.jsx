@@ -5,6 +5,7 @@ import './SearchForm.css';
 
 function SearchForm() {
   const [keyword, setKeyword] = useState('');
+  const [validationError, setValidationError] = useState('');
   const { 
     setArticles, 
     setIsLoading, 
@@ -15,7 +16,13 @@ function SearchForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!keyword.trim()) return;
+    
+    setValidationError('');
+    
+    if (!keyword.trim()) {
+      setValidationError('Please enter a keyword');
+      return;
+    }
 
     setIsLoading(true);
     setSearchError('');
@@ -27,7 +34,11 @@ function SearchForm() {
       setHasSearched(true);
     } catch (error) {
       console.error('Search error:', error);
-      setSearchError('Something went wrong during the request. There may be a connection issue or the server may be down. Please try again later.');
+      if (error === 'Please enter a keyword') {
+        setValidationError(error);
+      } else {
+        setSearchError('Sorry, something went wrong during the request. Please try again later.');
+      }
       setArticles([]);
     } finally {
       setIsLoading(false);
@@ -36,6 +47,9 @@ function SearchForm() {
 
   const handleInputChange = (e) => {
     setKeyword(e.target.value);
+    if (validationError) {
+      setValidationError('');
+    }
   };
 
   return (
@@ -45,7 +59,7 @@ function SearchForm() {
       </label>
       <input
         id="search-input"
-        className="search-form__input"
+        className={`search-form__input ${validationError ? 'search-form__input_error' : ''}`}
         type="text"
         placeholder="Enter topic"
         value={keyword}
@@ -54,7 +68,13 @@ function SearchForm() {
         minLength={2}
         maxLength={100}
         aria-describedby="search-hint"
+        aria-invalid={validationError ? 'true' : 'false'}
       />
+      {validationError && (
+        <span className="search-form__error" role="alert">
+          {validationError}
+        </span>
+      )}
       <span id="search-hint" className="visually-hidden">
         Enter a keyword to search for news articles from the last week
       </span>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuth } from '../../contexts/AuthContext';
 import ModalWithForm from '../ModalWithForm/ModalWithForm';
 import './LoginModal.css';
 
@@ -7,6 +8,8 @@ function LoginModal({ isOpen, onClose, onSwitchToRegister }) {
     email: '',
     password: ''
   });
+  const [isLoading, setIsLoading] = useState(false);
+  const { login } = useAuth();
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -16,11 +19,19 @@ function LoginModal({ isOpen, onClose, onSwitchToRegister }) {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: Implement login logic in Stage 1.2
-    console.log('Login attempt:', formData);
-    onClose();
+    setIsLoading(true);
+    
+    try {
+      await login(formData.email, formData.password);
+      onClose();
+      setFormData({ email: '', password: '' });
+    } catch (error) {
+      console.error('Login failed:', error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -30,7 +41,7 @@ function LoginModal({ isOpen, onClose, onSwitchToRegister }) {
       isOpen={isOpen}
       onClose={onClose}
       onSubmit={handleSubmit}
-      buttonText="Sign in"
+      buttonText={isLoading ? "Signing in..." : "Sign in"}
     >
       <label className="modal__label">
         Email
@@ -42,6 +53,7 @@ function LoginModal({ isOpen, onClose, onSwitchToRegister }) {
           onChange={handleInputChange}
           placeholder="Enter email"
           required
+          disabled={isLoading}
         />
       </label>
       
@@ -56,6 +68,7 @@ function LoginModal({ isOpen, onClose, onSwitchToRegister }) {
           placeholder="Enter password"
           required
           minLength={6}
+          disabled={isLoading}
         />
       </label>
 
@@ -66,6 +79,7 @@ function LoginModal({ isOpen, onClose, onSwitchToRegister }) {
             type="button"
             className="modal__footer-link"
             onClick={onSwitchToRegister}
+            disabled={isLoading}
           >
             Sign up
           </button>

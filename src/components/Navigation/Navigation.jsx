@@ -1,12 +1,19 @@
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../contexts/AuthContext';
 import './Navigation.css';
 
 function Navigation({ isMenuOpen, onCloseMenu, onOpenLoginModal }) {
   const location = useLocation();
+  const { isLoggedIn, currentUser, logout } = useAuth();
   const isMainPage = location.pathname === '/';
 
   const handleSignInClick = () => {
     onOpenLoginModal();
+    onCloseMenu();
+  };
+
+  const handleLogoutClick = () => {
+    logout();
     onCloseMenu();
   };
 
@@ -23,24 +30,39 @@ function Navigation({ isMenuOpen, onCloseMenu, onOpenLoginModal }) {
             Home
           </Link>
         </li>
+        {isLoggedIn && (
+          <li className="navigation__item">
+            <Link 
+              to="/saved-news" 
+              className={`navigation__link ${!isMainPage ? 'navigation__link_active' : ''}`}
+              aria-current={!isMainPage ? 'page' : undefined}
+              onClick={onCloseMenu}
+            >
+              Saved articles
+            </Link>
+          </li>
+        )}
         <li className="navigation__item">
-          <Link 
-            to="/saved-news" 
-            className={`navigation__link ${!isMainPage ? 'navigation__link_active' : ''}`}
-            aria-current={!isMainPage ? 'page' : undefined}
-            onClick={onCloseMenu}
-          >
-            Saved articles
-          </Link>
-        </li>
-        <li className="navigation__item">
-          <button 
-            className="navigation__sign-in" 
-            type="button"
-            onClick={handleSignInClick}
-          >
-            Sign in
-          </button>
+          {isLoggedIn ? (
+            <div className="navigation__user">
+              <span className="navigation__username">{currentUser?.name}</span>
+              <button 
+                className="navigation__logout" 
+                type="button"
+                onClick={handleLogoutClick}
+              >
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <button 
+              className="navigation__sign-in" 
+              type="button"
+              onClick={handleSignInClick}
+            >
+              Sign in
+            </button>
+          )}
         </li>
       </ul>
     </nav>
