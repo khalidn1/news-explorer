@@ -1,0 +1,53 @@
+.modal__label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 15px;
+  color: #1A1B22;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.modal__input {
+  padding: 17px 12px;
+  border: 1px solid #D1D2D6;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 22px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.modal__input:focus {
+  border-color: #2F71E5;
+}
+
+.modal__input::placeholder {
+  color: #B6BCBF;
+}
+
+.modal__footer {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.modal__footer-text {
+  font-size: 12px;
+  line-height: 15px;
+  color: #B6BCBF;
+  margin: 0;
+}
+
+.modal__footer-link {
+  background: transparent;
+  border: none;
+  color: #2F71E5;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: inherit;
+  padding: 0;
+}
+
+.modal__footer-link:hover {
+  color: #347EF0;
+}

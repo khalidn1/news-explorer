@@ -1,5 +1,6 @@
 import SearchForm from '../SearchForm/SearchForm';
 import NewsCardsList from '../NewsCardsList/NewsCardsList';
+import About from '../About/About';
 import './Main.css';
 
 function Main() {
@@ -15,6 +16,7 @@ function Main() {
         </div>
       </section>
       <NewsCardsList />
+      <About />
     </main>
   );
 }
