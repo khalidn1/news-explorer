@@ -40,6 +40,19 @@
   gap: 34px;
 }
 
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header__nav-item {
+  margin: 0;
+}
+
 .header__link {
   color: #1A1B22;
   text-decoration: none;

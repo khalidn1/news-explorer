@@ -39,16 +39,26 @@ function SearchForm() {
   };
 
   return (
-    <form className="search-form" onSubmit={handleSubmit}>
+    <form className="search-form" onSubmit={handleSubmit} role="search">
+      <label htmlFor="search-input" className="visually-hidden">
+        Search for news articles
+      </label>
       <input
+        id="search-input"
         className="search-form__input"
         type="text"
         placeholder="Enter topic"
         value={keyword}
         onChange={handleInputChange}
         required
+        minLength={2}
+        maxLength={100}
+        aria-describedby="search-hint"
       />
-      <button className="search-form__button" type="submit">
+      <span id="search-hint" className="visually-hidden">
+        Enter a keyword to search for news articles from the last week
+      </span>
+      <button className="search-form__button" type="submit" disabled={!keyword.trim()}>
         Search
       </button>
     </form>

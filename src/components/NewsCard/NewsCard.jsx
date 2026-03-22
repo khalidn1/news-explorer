@@ -33,37 +33,39 @@ function NewsCard({ article, keyword, showRemoveButton = false, onRemove }) {
   return (
     <article className="card">
       {keyword && (
-        <div className="card__keyword">
+        <span className="card__keyword">
           {keyword}
-        </div>
+        </span>
       )}
       <img 
         src={article.urlToImage || 'https://via.placeholder.com/400x200/f5f5f5/999999?text=No+Image'} 
-        alt={article.title}
+        alt={article.title || 'News article image'}
         className="card__image"
         onClick={handleCardClick}
+        loading="lazy"
       />
       <div className="card__content" onClick={handleCardClick}>
-        <div className="card__date">
+        <time className="card__date" dateTime={article.publishedAt}>
           {formatDate(article.publishedAt)}
-        </div>
+        </time>
         <h3 className="card__title">
           {article.title}
         </h3>
         <p className="card__text">
           {article.description}
         </p>
-        <div className="card__source">
+        <footer className="card__source">
           {article.source.name}
-        </div>
+        </footer>
       </div>
       {showRemoveButton ? (
         <button 
           className="card__remove-btn"
           onClick={handleRemoveClick}
-          aria-label="Remove from saved"
+          aria-label="Remove from saved articles"
+          type="button"
         >
-          <span className="card__remove-icon"></span>
+          <span className="card__remove-icon" aria-hidden="true"></span>
         </button>
       ) : (
         <button 
@@ -71,12 +73,13 @@ function NewsCard({ article, keyword, showRemoveButton = false, onRemove }) {
           onClick={handleSaveClick}
           disabled={isSaved}
           aria-label={isSaved ? "Already saved" : "Save article"}
+          type="button"
         >
-          <span className="card__save-icon"></span>
+          <span className="card__save-icon" aria-hidden="true"></span>
         </button>
       )}
       {isSaved && !showRemoveButton && (
-        <div className="card__save-tooltip">
+        <div className="card__save-tooltip" role="tooltip">
           Sign in to save articles
         </div>
       )}
