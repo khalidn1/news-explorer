@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../../contexts/AppContext';
 import NewsCard from '../NewsCard/NewsCard';
+import Preloader from '../Preloader/Preloader';
 import './NewsCardsList.css';
 
 function NewsCardsList() {
@@ -12,7 +13,7 @@ function NewsCardsList() {
   };
 
   if (!hasSearched) {
-    return null; // Don't show anything when no search has been made
+    return null; 
   }
 
   return (
@@ -20,10 +21,7 @@ function NewsCardsList() {
       <div className="news__container">
         <h2 className="news__title">Search results</h2>
         {isLoading ? (
-          <div className="news__preloader">
-            <div className="preloader"></div>
-            <p>Searching for news...</p>
-          </div>
+          <Preloader />
         ) : searchError ? (
           <div className="news__error">
             <div className="news__error-icon"></div>

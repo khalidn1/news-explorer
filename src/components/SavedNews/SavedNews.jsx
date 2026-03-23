@@ -5,7 +5,6 @@ import './SavedNews.css';
 function SavedNews() {
   const { savedArticles, removeArticle } = useApp();
 
-  // Get unique keywords from saved articles
   const getKeywords = () => {
     const keywords = savedArticles.map(article => article.keyword).filter(Boolean);
     const uniqueKeywords = [...new Set(keywords)];

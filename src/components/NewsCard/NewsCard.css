@@ -96,6 +96,15 @@
   background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6 2h12a2 2 0 0 1 2 2v16l-8-4-8 4V4a2 2 0 0 1 2-2z' fill='%232F71E5' stroke='%232F71E5' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
+.card__save-btn_inactive {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.card__save-btn_inactive:hover {
+  background-color: white;
+}
+
 .card__keyword {
   position: absolute;
   top: 20px;
@@ -147,8 +156,8 @@
 
 .card__save-tooltip {
   position: absolute;
-  top: 70px;
-  right: 24px;
+  top: 46px;
+  right: 0;
   background-color: #1A1B22;
   color: white;
   padding: 8px 12px;
@@ -161,7 +170,7 @@
   z-index: 4;
 }
 
-.card__save-btn:hover + .card__save-tooltip {
+.card__save-container:hover .card__save-tooltip {
   opacity: 1;
   visibility: visible;
 }

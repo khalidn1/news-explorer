@@ -1,4 +1,3 @@
-/* Roboto Regular */
 @font-face {
   font-family: 'Roboto';
   src: url('./Roboto-Regular.woff2') format('woff2'),
@@ -8,7 +7,6 @@
   font-display: swap;
 }
 
-/* Roboto Medium */
 @font-face {
   font-family: 'Roboto';
   src: url('./Roboto-Medium.woff2') format('woff2'),
@@ -18,7 +16,6 @@
   font-display: swap;
 }
 
-/* Roboto Bold */
 @font-face {
   font-family: 'Roboto';
   src: url('./Roboto-Bold.woff2') format('woff2'),

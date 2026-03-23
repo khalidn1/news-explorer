@@ -1,6 +1,8 @@
-// News API configuration
-const API_KEY = process.env.REACT_APP_NEWS_API_KEY || 'your_api_key_here'; // You'll need to get this from newsapi.org
-const BASE_URL = 'https://newsapi.org/v2';
+const API_KEY = import.meta.env.VITE_NEWS_API_KEY || 'your_api_key_here';
+
+const BASE_URL = import.meta.env.PROD
+  ? "https://nomoreparties.co/news/v2"
+  : "https://newsapi.org/v2";
 
 class NewsApi {
   constructor() {
@@ -17,7 +19,7 @@ class NewsApi {
 
   searchNews(keyword) {
     if (!keyword || !keyword.trim()) {
-      return Promise.reject('Keyword is required');
+      return Promise.reject('Please enter a keyword');
     }
 
     if (this._apiKey === 'your_api_key_here' || !this._apiKey) {
@@ -25,12 +27,16 @@ class NewsApi {
     }
 
     const fromDate = new Date();
-    fromDate.setDate(fromDate.getDate() - 7); // Last week
+    fromDate.setDate(fromDate.getDate() - 7);
     const from = fromDate.toISOString().split('T')[0];
+
+    const toDate = new Date();
+    const to = toDate.toISOString().split('T')[0];
 
     const searchParams = new URLSearchParams({
       q: keyword.trim(),
       from: from,
+      to: to,
       sortBy: 'publishedAt',
       apiKey: this._apiKey,
       language: 'en',
